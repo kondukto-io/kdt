@@ -69,13 +69,50 @@ go get github.com/kondukto-io/kdt
 ```shell
 git clone https://github.com/kondukto-io/kdt.git
 cd kdt
-go build . -o kdt
+go build -o kdt .
 ```
 
 Or simply:
 ```shell
 make all
 ```
+
+Makefile builds disable FIPS mode by default and write binaries and SHA-256
+checksums to `_release/`. You can build a single platform or explicitly enable
+the FIPS 140-3 module:
+
+```shell
+make linux/amd64
+make fips
+```
+
+Use the Go version specified in `go.mod` or a newer compatible version.
+Run `make test-fips` to test the FIPS crypto paths; this target uses `v1.0.0`
+by default independently of the build default.
+
+### Building Docker Images
+
+The default image uses the public `cgr.dev/chainguard/static` base and does not
+require private registry credentials:
+
+```shell
+make docker
+```
+
+To build the FIPS variant, authenticate to Artifactory and run:
+
+```shell
+docker login artifact.invicti.com
+make docker-fips
+```
+
+`make fips` writes FIPS binaries and checksums to `_release/fips/`.
+`make docker-fips` builds the Linux amd64 FIPS binary there and packages it using
+`Dockerfile.fips`, which retains the private Chainguard FIPS base. The resulting
+image is tagged `kondukto/kondukto-cli:fips`; the default image is tagged `latest`.
+Private FIPS image builds are intended to run in GitLab CI with credentials
+stored in GitLab CI/CD variables. The GitHub release workflow builds and
+publishes only the public, non-FIPS image.
 
 ## Configuration
 

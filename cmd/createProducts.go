@@ -133,6 +133,10 @@ func (p *Product) createProduct(name string, projects []client.Project) (*client
 }
 
 func (p *Product) updateProduct(product *client.Product, projects []client.Project) (*client.Product, error) {
+	if product == nil {
+		return nil, errors.New("cannot update a nil product")
+	}
+
 	if len(p.printRows) == 0 {
 		p.printRows = productPrintHeaders()
 	}

@@ -23,7 +23,7 @@ jobs:
       - name: Add SHORT_SHA env property
         id: set_short_sha_variable
         run: |
-          echo "SHORT_SHA=`git rev-parse --short HEAD`" >> $GITHUB_ENV
+          echo "SHORT_SHA=$(git rev-parse --short HEAD)" >> $GITHUB_ENV
 
       - name: Get Last Tag
         run: |

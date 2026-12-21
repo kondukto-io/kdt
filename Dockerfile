@@ -1,4 +1,4 @@
-ARG BASE_IMAGE=cgr.dev/chainguard/static:latest@sha256:9616212efb30553fb3426d2ce6dc82ff0c0199b209052683a76401331b654b80
+ARG BASE_IMAGE=cgr.dev/chainguard/static@sha256:9616212efb30553fb3426d2ce6dc82ff0c0199b209052683a76401331b654b80
 FROM ${BASE_IMAGE}
 
 LABEL maintainer="Invicti ASPM <support@invicti.com>"
